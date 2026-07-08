@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HAPPPYYYY BIRTHDAYYYYYY </title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+    background:#fff3e0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+.screen{
+
+    text-align:center;
+
+}
+
+
+.card{
+
+    background:white;
+
+    padding:35px;
+
+    width:90vw;
+
+    max-width:360px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+
+
+h2{
+
+    color:#ff8c00;
+
+    margin-bottom:20px;
+
+}
+
+
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:15px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+
+}
+
+
+
+button{
+
+    padding:12px 20px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#ff8c00;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+    background:#e67e00;
+
+}
+
+
+
+#error{
+
+    color:red;
+
+    margin-top:10px;
+
+}
+
+
+
+.hidden{
+
+    display:none;
+
+}
+
+
+
+
+/* ENVELOPE */
+
+
+.envelope{
+
+    width:280px;
+
+    height:180px;
+
+    background:#ff8c00;
+
+    border-radius:8px;
+
+    margin:auto;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:1s;
+
+}
+
+
+
+.envelope:before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+
+    border-left:140px solid transparent;
+
+    border-right:140px solid transparent;
+
+    border-top:90px solid #ffb347;
+
+
+    transform-origin:top;
+
+    transition:.7s;
+
+    z-index:2;
+
+}
+
+
+
+.envelope.open:before{
+
+    transform:rotateX(180deg);
+
+}
+
+
+
+.envelope.hide{
+
+    opacity:0;
+
+    transform:scale(.5);
+
+}
+
+
+
+
+
+/* LETTER */
+
+
+.letter{
+
+    width:85vw;
+
+    max-width:340px;
+
+    max-height:75vh;
+
+    overflow:auto;
+
+
+    background:#fffdf5;
+
+
+    padding:25px;
+
+
+    border-radius:10px;
+
+
+    position:absolute;
+
+
+    top:50%;
+
+    left:50%;
+
+
+    transform:translate(-50%,-35%) rotate(-2deg);
+
+
+    opacity:0;
+
+
+    transition:1s;
+
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+
+    border:1px solid #f0d9a0;
+
+}
+
+
+
+.letter.show{
+
+    opacity:1;
+
+    transform:translate(-50%,-50%) rotate(-2deg);
+
+}
+
+
+
+.message{
+
+    color:#333;
+
+    font-size:16px;
+
+    line-height:1.6;
+
+}
+
+
+
+.message h3{
+
+    text-align:center;
+
+    color:#ff8c00;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.page button{
+
+    margin-top:20px;
+
+}
+
+
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- PASSWORD PAGE -->
+
+
+<div id="login" class="screen">
+
+
+<div class="card">
+
+
+<h2>HAPPPYYYY BIRTHDAYY</h2>
+
+
+<p>
+Just to make sure you're really Kami
+</p>
+
+
+<br>
+
+
+<p>
+<b>what is my favourite food..?</b>
+</p>
+
+
+<input id="password" placeholder="Answer">
+
+
+<button onclick="checkPassword()">
+
+Open
+
+</button>
+
+
+<p id="error"></p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- LETTER PAGE -->
+
+
+<div id="gift" class="screen hidden">
+
+
+<h2>you found a letter..</h2>
+
+
+<br>
+
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+
+</div>
+
+
+
+
+<div class="letter" id="letter">
+
+
+
+<div class="page" id="page1">
+
+
+<div class="message">
+
+
+<h3>
+Dear kami,
+</h3>
+
+
+<p>
+
+HAPPY FREAKING BIRTHDAYYYY AHHHH
+
+<br><br>
+
+1(6) to 1(7) heh... (come on you should have expected this)
+
+<br><br>
+
+I hope you have an amazing day.
+
+I'm really happy we became friends, never thought i'd meet someone actually awesome on discord..
+
+Thank you for all the laughs and jiggles
+
+<br><br>
+
+I hope to be here with you to celebrate many more birthdays together
+
+<br><br>
+
+</p>
+
+
+<button onclick="nextPage()">
+Next page →
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="page hidden" id="page2">
+
+
+<div class="message">
+
+
+<h3>
+One more thing..
+</h3>
+
+
+<p>
+
+I wanted to say thank you for being my friend
+
+<br><br>
+
+Even though we met online, I'm glad we crossed paths.
+
+<br><br>
+
+I hope you have an incredible birthday and an amazing year ahead.
+
+<br><br>
+
+Never forget that you are appreciated.
+
+<br><br>
+
+- THE sugar (vica)
+
+</p>
+
+
+
+<button onclick="previousPage()">
+← Previous page
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<audio id="music">
+
+<source src="song.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+
+
+<script>
+
+
+function checkPassword(){
+
+
+let answer =
+document.getElementById("password")
+.value
+.trim()
+.toLowerCase();
+
+
+
+if(answer==="nutella"){
+
+
+document.getElementById("login")
+.classList
+.add("hidden");
+
+
+
+document.getElementById("gift")
+.classList
+.remove("hidden");
+
+
+}
+
+else{
+
+
+document.getElementById("error")
+.innerText="Wrong answer ❤️";
+
+
+}
+
+
+}
+
+
+
+
+
+function openLetter(){
+
+
+let envelope =
+document.getElementById("envelope");
+
+
+let letter =
+document.getElementById("letter");
+
+
+
+letter.classList.add("show");
+
+
+
+setTimeout(function(){
+
+
+envelope.classList.add("hide");
+
+
+},1000);
+
+
+
+document.getElementById("music").play();
+
+
+}
+
+
+
+
+
+function nextPage(){
+
+
+document.getElementById("page1")
+.classList
+.add("hidden");
+
+
+document.getElementById("page2")
+.classList
+.remove("hidden");
+
+
+}
+
+
+
+
+
+function previousPage(){
+
+
+document.getElementById("page2")
+.classList
+.add("hidden");
+
+
+document.getElementById("page1")
+.classList
+.remove("hidden");
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
